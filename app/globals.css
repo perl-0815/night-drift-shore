@@ -1,0 +1,346 @@
+:root {
+  color-scheme: dark;
+  background: #000;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #000;
+  overscroll-behavior: none;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+}
+
+.nightGate,
+.beachScene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #000;
+}
+
+.beachScene {
+  isolation: isolate;
+  background:
+    linear-gradient(180deg, #03070d 0%, #07101a 27%, #0a151d 39%, #111617 62%, #171717 100%);
+  touch-action: manipulation;
+}
+
+.sky {
+  position: absolute;
+  inset: 0 0 52% 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 12% 27%, rgb(105 132 146 / 4%) 0 1px, transparent 1.8px),
+    radial-gradient(circle at 72% 18%, rgb(157 176 184 / 7%) 0 0.7px, transparent 1.5px),
+    radial-gradient(circle at 39% 9%, rgb(161 178 185 / 5%) 0 0.8px, transparent 1.5px),
+    linear-gradient(180deg, #02050a 0%, #071019 68%, #0d1820 100%);
+  background-size: 277px 193px, 361px 241px, 433px 307px, 100% 100%;
+}
+
+.moon {
+  position: absolute;
+  top: max(8%, env(safe-area-inset-top));
+  right: 16%;
+  width: clamp(24px, 3.4vw, 54px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 39% 36%, #d9dfe0 0 12%, #a9b4b7 42%, #76858b 74%, #4e6067 100%);
+  box-shadow:
+    0 0 18px 3px rgb(169 194 203 / 10%),
+    0 0 72px 15px rgb(113 145 158 / 7%);
+  opacity: 0.63;
+  animation: moonVeil 18s ease-in-out infinite alternate;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  inset: 18% 12% 44% 43%;
+  border-radius: 50%;
+  background: rgb(49 66 73 / 16%);
+  filter: blur(1px);
+}
+
+.horizonMist {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  bottom: -1px;
+  height: 24%;
+  background: linear-gradient(180deg, transparent, rgb(74 105 119 / 5%) 56%, rgb(85 111 121 / 9%));
+  filter: blur(8px);
+}
+
+.oceanCanvas {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.oceanCanvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.shoreSheen {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 61%;
+  bottom: -8%;
+  pointer-events: none;
+  opacity: 0.34;
+  background:
+    radial-gradient(ellipse at 74% 2%, rgb(145 170 174 / 8%), transparent 25%),
+    linear-gradient(174deg, transparent 0 13%, rgb(122 146 149 / 4%) 14%, transparent 17% 100%);
+  mix-blend-mode: screen;
+}
+
+.driftField {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.driftTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--drift-size);
+  height: var(--drift-size);
+  opacity: 1;
+  transition: opacity 10s ease-in, filter 10s ease-in;
+  animation: driftAshore var(--drift-duration) cubic-bezier(.33, .04, .2, 1) forwards;
+  will-change: transform;
+}
+
+.driftTrack.retiring {
+  opacity: 0;
+  filter: blur(3px);
+  pointer-events: none;
+}
+
+.driftButton {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #879095;
+  background: transparent;
+  appearance: none;
+  cursor: default;
+  pointer-events: auto;
+  animation: driftBreath 7s ease-in-out infinite alternate;
+}
+
+.driftButton:focus-visible {
+  outline: 1px solid rgb(164 183 188 / 22%);
+  outline-offset: 5px;
+}
+
+.driftVisual {
+  position: absolute;
+  inset: 7%;
+  display: block;
+  opacity: 0.74;
+  filter: saturate(0.55) brightness(0.7) contrast(1.08) drop-shadow(0 2px 3px rgb(0 0 0 / 52%));
+  transform: translateZ(0);
+  transition: opacity 1.8s ease, filter 1.8s ease;
+}
+
+.driftVisual img {
+  object-fit: contain;
+}
+
+.driftVisual svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: currentColor;
+  stroke: none;
+}
+
+.driftVisual .placeholderMark {
+  fill: none;
+  stroke: #1c272b;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.75;
+}
+
+.driftVisual .placeholderVoid {
+  fill: #111a1e;
+}
+
+.driftShadow {
+  position: absolute;
+  left: 12%;
+  right: 4%;
+  bottom: 2%;
+  height: 23%;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 55%);
+  filter: blur(5px);
+  transform: rotate(-6deg);
+  opacity: 0.7;
+}
+
+.driftButton:hover .driftVisual,
+.driftButton:focus-visible .driftVisual {
+  opacity: 0.87;
+  filter: saturate(0.62) brightness(0.82) contrast(1.08) drop-shadow(0 2px 4px rgb(0 0 0 / 58%));
+}
+
+.alienCaption {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: clamp(96px, 11vw, 148px);
+  transform: translateX(-50%);
+  color: rgb(170 194 197 / 64%);
+  filter: drop-shadow(0 0 5px rgb(114 156 163 / 15%));
+  pointer-events: none;
+  animation: glyphPresence 4.6s ease-in-out forwards;
+}
+
+.alienCaption svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.alienCaption g {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alienCaption circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0.085;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+}
+
+.vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 18vw 4vw rgb(0 0 0 / 52%),
+    inset 0 -12vh 20vh rgb(0 0 0 / 22%);
+}
+
+@keyframes moonVeil {
+  from { opacity: 0.52; filter: blur(0.2px); }
+  to { opacity: 0.67; filter: blur(0.65px); }
+}
+
+@keyframes driftAshore {
+  0% {
+    transform: translate3d(var(--x-0), var(--y-0), 0) scale(.34) rotate(var(--rotation-start));
+    opacity: 0;
+  }
+  7% { opacity: .52; }
+  46% {
+    transform: translate3d(var(--x-1), var(--y-1), 0) scale(.69) rotate(var(--rotation-mid));
+    opacity: .88;
+  }
+  76% {
+    transform: translate3d(var(--x-2), var(--y-lift), 0) scale(.98) rotate(var(--rotation-end));
+  }
+  88% {
+    transform: translate3d(var(--x-2), var(--y-2), 0) scale(1) rotate(var(--rotation-end));
+  }
+  94% {
+    transform: translate3d(var(--x-2), var(--y-lift), 0) scale(1) rotate(var(--rotation-end));
+  }
+  100% {
+    transform: translate3d(var(--x-2), var(--y-2), 0) scale(1) rotate(var(--rotation-end));
+    opacity: 1;
+  }
+}
+
+@keyframes driftBreath {
+  from { transform: translateY(calc(var(--bob) * -1)) rotate(-.35deg); }
+  to { transform: translateY(var(--bob)) rotate(.35deg); }
+}
+
+@keyframes glyphPresence {
+  0% { opacity: 0; transform: translate(-50%, 7px); filter: blur(3px); }
+  18%, 68% { opacity: 1; transform: translate(-50%, 0); filter: blur(0); }
+  100% { opacity: 0; transform: translate(-50%, -5px); filter: blur(2px); }
+}
+
+@media (max-width: 700px) {
+  .moon {
+    right: 13%;
+    top: max(9%, env(safe-area-inset-top));
+  }
+
+  .vignette {
+    box-shadow:
+      inset 0 0 22vw 4vw rgb(0 0 0 / 48%),
+      inset 0 -10vh 15vh rgb(0 0 0 / 18%);
+  }
+
+  .alienCaption {
+    bottom: calc(100% + 4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon,
+  .driftButton {
+    animation: none;
+  }
+
+  .driftTrack {
+    animation-duration: 1ms;
+  }
+
+  .alienCaption {
+    animation-duration: 5.5s;
+  }
+}
