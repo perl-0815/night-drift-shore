@@ -58,28 +58,117 @@ button {
   background-size: 277px 193px, 361px 241px, 433px 307px, 100% 100%;
 }
 
-.moon {
+.moonAssembly {
   position: absolute;
   top: max(8%, env(safe-area-inset-top));
   right: 16%;
-  width: clamp(24px, 3.4vw, 54px);
+  width: clamp(30px, 4.3vw, 68px);
   aspect-ratio: 1;
+  opacity: 0.78;
+  animation: moonBreath 20s ease-in-out infinite alternate;
+}
+
+.moonHalo {
+  position: absolute;
+  inset: -260%;
   border-radius: 50%;
-  background: radial-gradient(circle at 39% 36%, #d9dfe0 0 12%, #a9b4b7 42%, #76858b 74%, #4e6067 100%);
+  background:
+    radial-gradient(circle, rgb(191 210 214 / 13%) 0 5%, rgb(133 166 177 / 5%) 16%, transparent 56%),
+    radial-gradient(circle, rgb(94 133 148 / 4%), transparent 70%);
+  filter: blur(2px);
+}
+
+.moon {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 29%, rgb(67 83 88 / 31%) 0 5%, transparent 6%),
+    radial-gradient(circle at 68% 62%, rgb(54 69 75 / 24%) 0 9%, transparent 10%),
+    radial-gradient(circle at 46% 76%, rgb(57 72 77 / 19%) 0 5%, transparent 6%),
+    radial-gradient(circle at 39% 34%, #e5e9e7 0 10%, #bec7c7 38%, #89989c 68%, #566970 100%);
   box-shadow:
-    0 0 18px 3px rgb(169 194 203 / 10%),
-    0 0 72px 15px rgb(113 145 158 / 7%);
-  opacity: 0.63;
-  animation: moonVeil 18s ease-in-out infinite alternate;
+    inset -8px -5px 12px rgb(10 20 26 / 36%),
+    inset 4px 3px 8px rgb(242 247 245 / 16%),
+    0 0 13px 2px rgb(178 203 209 / 16%),
+    0 0 55px 12px rgb(111 151 164 / 8%);
+}
+
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: -8% -18% -8% 43%;
+  border-radius: 48% 55% 53% 46%;
+  background: linear-gradient(92deg, transparent, rgb(10 20 27 / 17%) 36%, rgb(3 8 13 / 43%) 100%);
+  filter: blur(1.4px);
 }
 
 .moon::after {
   content: "";
   position: absolute;
-  inset: 18% 12% 44% 43%;
+  inset: 7%;
   border-radius: 50%;
-  background: rgb(49 66 73 / 16%);
-  filter: blur(1px);
+  border: 1px solid rgb(239 247 245 / 8%);
+  box-shadow: inset 2px 1px 4px rgb(255 255 255 / 7%);
+}
+
+.moonCrater {
+  position: absolute;
+  z-index: 1;
+  display: block;
+  border-radius: 50%;
+  border: 1px solid rgb(38 53 59 / 18%);
+  box-shadow:
+    inset 1px 1px 2px rgb(34 48 54 / 25%),
+    1px 1px 2px rgb(233 241 239 / 8%);
+}
+
+.moonCraterOne {
+  top: 19%;
+  left: 54%;
+  width: 15%;
+  height: 15%;
+}
+
+.moonCraterTwo {
+  top: 52%;
+  left: 24%;
+  width: 22%;
+  height: 18%;
+}
+
+.moonCraterThree {
+  top: 69%;
+  left: 59%;
+  width: 11%;
+  height: 10%;
+}
+
+.moonCloud {
+  position: absolute;
+  z-index: 2;
+  left: -190%;
+  width: 470%;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, rgb(92 113 122 / 8%) 28%, rgb(117 136 143 / 14%) 48%, rgb(73 94 103 / 7%) 68%, transparent);
+  filter: blur(3px);
+  transform: rotate(-4deg);
+  pointer-events: none;
+}
+
+.moonCloudFar {
+  top: 17%;
+  height: 18%;
+  opacity: 0.42;
+  animation: cloudPass 31s linear infinite;
+}
+
+.moonCloudNear {
+  top: 58%;
+  height: 24%;
+  opacity: 0.6;
+  animation: cloudPass 23s linear -11s infinite reverse;
 }
 
 .horizonMist {
@@ -178,6 +267,7 @@ button {
 
 .driftVisual img {
   object-fit: contain;
+  filter: contrast(1.08) brightness(0.96) saturate(0.82);
 }
 
 .driftVisual svg {
@@ -272,9 +362,14 @@ button {
     inset 0 -12vh 20vh rgb(0 0 0 / 22%);
 }
 
-@keyframes moonVeil {
-  from { opacity: 0.52; filter: blur(0.2px); }
-  to { opacity: 0.67; filter: blur(0.65px); }
+@keyframes moonBreath {
+  from { opacity: 0.68; filter: blur(0.15px); transform: scale(.985); }
+  to { opacity: 0.82; filter: blur(0.4px); transform: scale(1.015); }
+}
+
+@keyframes cloudPass {
+  from { translate: -12% 0; }
+  to { translate: 12% 0; }
 }
 
 @keyframes driftAshore {
@@ -314,7 +409,7 @@ button {
 }
 
 @media (max-width: 700px) {
-  .moon {
+  .moonAssembly {
     right: 13%;
     top: max(9%, env(safe-area-inset-top));
   }
@@ -331,7 +426,8 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .moon,
+  .moonAssembly,
+  .moonCloud,
   .driftButton {
     animation: none;
   }

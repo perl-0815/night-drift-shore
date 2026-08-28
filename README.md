@@ -13,7 +13,7 @@ The scene is visible only from 20:00 through 04:59 in the visitor's local time. 
 
 ## Adding drift objects
 
-Place artwork in `public/drift/`, then edit `app/config/driftObjects.ts`. Set the matching entry's `imageAvailable` field to `true`. Appearance weight, size, glyph, strandability, and motion are controlled in the same entry.
+Place artwork in `public/drift/`, then add a `defineDrift` entry in `app/config/driftObjects.ts`. Appearance weight, size, glyph, strandability, and motion are controlled in that entry.
 
 ## Adding ambient audio
 

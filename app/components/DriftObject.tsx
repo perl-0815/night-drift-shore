@@ -87,6 +87,7 @@ export function DriftObject({ object }: { object: DriftInstance }) {
               alt="正体不明の漂着物"
               fill
               sizes={`${Math.ceil(object.config.size.max)}px`}
+              loading="eager"
               unoptimized
               onError={() => setImageFailed(true)}
             />

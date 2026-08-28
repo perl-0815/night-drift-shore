@@ -12,7 +12,16 @@ export function BeachScene() {
   return (
     <section className="beachScene" aria-label="夜の浜辺">
       <div className="sky" aria-hidden="true">
-        <div className="moon" />
+        <div className="moonAssembly">
+          <div className="moonHalo" />
+          <div className="moon">
+            <span className="moonCrater moonCraterOne" />
+            <span className="moonCrater moonCraterTwo" />
+            <span className="moonCrater moonCraterThree" />
+          </div>
+          <div className="moonCloud moonCloudFar" />
+          <div className="moonCloud moonCloudNear" />
+        </div>
         <div className="horizonMist" />
       </div>
       <Ocean />

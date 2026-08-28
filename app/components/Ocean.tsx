@@ -84,7 +84,7 @@ const oceanFragmentShader = /* glsl */ `
     vec3 color = mix(deep, nearWater, distanceFade * 0.74 + vElevation * 0.7);
     color += fresnel * vec3(0.025, 0.052, 0.068);
 
-    float moonPath = exp(-abs(vWorld.x + sin(vWorld.z * 0.13) * 0.42) * (0.7 + max(vWorld.z, -8.0) * 0.012));
+    float moonPath = exp(-abs((vWorld.x - 5.1) + sin(vWorld.z * 0.13) * 0.42) * (0.7 + max(vWorld.z, -8.0) * 0.012));
     moonPath *= smoothstep(-31.0, 1.5, vWorld.z);
     float grain = noise21(vWorld.xz * vec2(12.0, 6.0) + vec2(uTime * 0.14 * motion, -uTime * 0.09 * motion));
     float glitter = smoothstep(0.935, 0.995, grain) * moonPath;
@@ -215,11 +215,13 @@ export function Ocean() {
         uReducedMotion: { value: reduced },
       },
     });
+    const compactViewport = window.innerWidth < 700;
+    const viewAspect = Math.max(host.clientWidth, 1) / Math.max(host.clientHeight, 1);
     const oceanGeometry = new THREE.PlaneGeometry(
-      34,
+      compactViewport ? 100 : 200,
       48,
-      window.innerWidth < 700 ? 74 : 128,
-      window.innerWidth < 700 ? 92 : 136,
+      compactViewport ? 168 : 320,
+      compactViewport ? 92 : 136,
     );
     const ocean = new THREE.Mesh(oceanGeometry, oceanMaterial);
     ocean.rotation.x = -Math.PI / 2;
@@ -236,14 +238,17 @@ export function Ocean() {
         uShore: sharedShore,
       },
     });
-    const sandGeometry = new THREE.PlaneGeometry(36, 34, 1, 1);
+    const sandGeometry = new THREE.PlaneGeometry(compactViewport ? 110 : 220, 34, 1, 1);
     const sand = new THREE.Mesh(sandGeometry, sandMaterial);
     sand.rotation.x = -Math.PI / 2;
     sand.position.set(0, -0.38, 9);
     sand.renderOrder = 1;
     scene.add(sand);
 
-    const foamCount = window.innerWidth < 700 ? 88 : 148;
+    const foamCount = compactViewport
+      ? 104
+      : Math.round(168 * Math.min(Math.max(viewAspect / 1.7, 1), 1.8));
+    const foamSpan = 29 * Math.max(1, viewAspect / 1.65);
     const foamPositions = new Float32Array(foamCount * 3);
     let seed = 7141;
     const random = () => {
@@ -251,7 +256,7 @@ export function Ocean() {
       return (seed - 1) / 2147483646;
     };
     for (let index = 0; index < foamCount; index += 1) {
-      foamPositions[index * 3] = (random() - 0.5) * 27;
+      foamPositions[index * 3] = (random() - 0.5) * foamSpan;
       foamPositions[index * 3 + 1] = random();
       foamPositions[index * 3 + 2] = random() * 0.72;
     }
